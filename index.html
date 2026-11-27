@@ -77,10 +77,6 @@
       color: #0A1430;
       box-shadow: 0 12px 26px -6px rgba(255, 255, 255, 0.22), inset 0 1px 0 0 #FFFFFF;
     }
-    .royal-accent-btn {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 55%, #1E3A8A 100%);
-      box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
-    }
     .touch-btn {
       min-height: 48px;
       transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
@@ -183,11 +179,11 @@
       <span>Enregistrer le contact (.vcf)</span>
     </button>
 
-    <!-- SOCIAL & GOOGLE REVIEW LINKS -->
+    <!-- SOCIAL LINKS -->
     <div id="socialSection" class="flex flex-col gap-2.5 mt-1">
       <div class="flex items-center gap-2 px-1">
         <i class="fa-solid fa-link text-xs text-white"></i>
-        <h2 class="text-[11px] font-bold uppercase tracking-wider text-ice-300">Réseaux & Avis Clients</h2>
+        <h2 class="text-[11px] font-bold uppercase tracking-wider text-ice-300">Réseaux Sociaux</h2>
       </div>
 
       <div class="flex flex-col gap-2.5">
@@ -205,15 +201,15 @@
           <i class="fa-solid fa-chevron-right text-xs text-white/80"></i>
         </a>
 
-        <!-- Google Review Direct Link -->
-        <a id="btnGoogleReview" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn navy-luxe-card rounded-2xl p-3.5 flex items-center justify-between group active:bg-navy-800 hover:border-white/50">
+        <!-- Facebook -->
+        <a id="btnFacebook" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn navy-luxe-card rounded-2xl p-3.5 flex items-center justify-between group active:bg-navy-800 hover:border-white/50">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white text-navy-900 flex items-center justify-center text-lg shadow-xs">
-              <i class="fa-brands fa-google text-navy-700"></i>
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shadow-xs">
+              <i class="fa-brands fa-facebook-f"></i>
             </div>
             <div class="text-left">
-              <span class="block text-xs font-bold text-white">Avis Google <span class="text-amber-400">★★★★★</span></span>
-              <span class="block text-[11px] text-ice-200">Laissez-nous votre avis sur Maps</span>
+              <span class="block text-xs font-bold text-white">Facebook</span>
+              <span class="block text-[11px] text-ice-200">Notre page officielle</span>
             </div>
           </div>
           <i class="fa-solid fa-chevron-right text-xs text-white/80"></i>
@@ -228,20 +224,6 @@
             <div class="text-left">
               <span class="block text-xs font-bold text-white">Email Professionnel</span>
               <span id="displayEmail" class="block text-[11px] text-ice-200"></span>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-xs text-white/80"></i>
-        </a>
-
-        <!-- Optional Facebook -->
-        <a id="btnFacebook" href="#" target="_blank" rel="noopener noreferrer" class="hidden touch-btn navy-luxe-card rounded-2xl p-3.5 flex items-center justify-between group active:bg-navy-800 hover:border-white/50">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg">
-              <i class="fa-brands fa-facebook-f"></i>
-            </div>
-            <div class="text-left">
-              <span class="block text-xs font-bold text-white">Facebook</span>
-              <span class="block text-[11px] text-ice-200">Notre page officielle</span>
             </div>
           </div>
           <i class="fa-solid fa-chevron-right text-xs text-white/80"></i>
@@ -325,6 +307,7 @@
           <div><label class="block text-xs text-ice-200 mb-1">URL Photo / Logo</label><input type="text" id="editAvatar" class="w-full bg-navy-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:border-white outline-none" dir="ltr"></div>
           <div><label class="block text-xs text-ice-200 mb-1">Description</label><textarea id="editBio" rows="2" class="w-full bg-navy-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:border-white outline-none resize-none"></textarea></div>
           <div><label class="block text-xs text-ice-200 mb-1">Adresse</label><input type="text" id="editLocation" class="w-full bg-navy-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:border-white outline-none"></div>
+          <div><label class="block text-xs text-ice-200 mb-1">Lien Google Maps</label><input type="text" id="editMapUrl" class="w-full bg-navy-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:border-white outline-none" dir="ltr"></div>
         </div>
 
         <div class="bg-navy-950/75 p-3.5 rounded-2xl border border-white/15 space-y-3">
@@ -335,10 +318,9 @@
         </div>
 
         <div class="bg-navy-950/75 p-3.5 rounded-2xl border border-white/15 space-y-3">
-          <h4 class="text-[11px] font-bold text-sky-300 uppercase tracking-wide">Réseaux & Avis</h4>
+          <h4 class="text-[11px] font-bold text-sky-300 uppercase tracking-wide">Réseaux Sociaux</h4>
           <div><label class="block text-xs text-ice-200 mb-1">Instagram</label><input type="text" id="editInstagram" class="w-full bg-navy-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:border-white outline-none" dir="ltr"></div>
-          <div><label class="block text-xs text-ice-200 mb-1">Lien Avis Google</label><input type="text" id="editGoogleReview" class="w-full bg-navy-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:border-white outline-none" dir="ltr"></div>
-          <div><label class="block text-xs text-ice-200 mb-1">Facebook (Optionnel)</label><input type="text" id="editFacebook" class="w-full bg-navy-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:border-white outline-none" dir="ltr"></div>
+          <div><label class="block text-xs text-ice-200 mb-1">Facebook</label><input type="text" id="editFacebook" class="w-full bg-navy-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:border-white outline-none" dir="ltr"></div>
           <div><label class="block text-xs text-ice-200 mb-1">TikTok (Optionnel)</label><input type="text" id="editTiktok" class="w-full bg-navy-900 border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:border-white outline-none" dir="ltr"></div>
         </div>
       </div>
@@ -380,19 +362,18 @@
       title: "Smartphones • Accessoires & Réparation",
       bio: "Vente de smartphones neufs et d'occasion, accessoires originaux et service de réparation express à Tétouan.",
       location: "Tétouan, Maroc",
-      placeId: "ChIJkzOdyq9DCw0RG0d6s2oL6qM",
+      mapUrl: "https://share.google/kfxsZdZNCPu0x8YWU",
       mapQuery: "Mobile Zone Tetouan",
       avatar: "https://i.postimg.cc/PJkdXgDs/Screenshot-20261127-142809-Instagram.jpg",
-      phone: "+212600000000",
-      whatsapp: "212600000000",
+      phone: "+212655816047",
+      whatsapp: "212655816047",
       email: "",
       instagram: "https://www.instagram.com/mobile_zone.maroc?avpt=ZzBnbGozcjB4MzNk",
-      googleReview: "https://search.google.com/local/writereview?placeid=ChIJkzOdyq9DCw0RG0d6s2oL6qM",
-      facebook: "",
+      facebook: "https://www.facebook.com/share/1BLz3zK35N/",
       tiktok: ""
     };
 
-    const STORAGE_KEY = 'nfc_card_mobile_zone_' + window.location.pathname.replace(/[^a-zA-Z0-9]/g, '_');
+    const STORAGE_KEY = 'nfc_card_mobile_zone_v2_' + window.location.pathname.replace(/[^a-zA-Z0-9]/g, '_');
     let appData = { ...CLIENT_CONFIG };
     let isEditMode = false;
 
@@ -429,9 +410,7 @@
 
       document.getElementById('profileLocation').innerText = appData.location;
       const mapSearch = encodeURIComponent(appData.mapQuery || appData.location);
-      const exactPlaceUrl = appData.placeId
-        ? `https://www.google.com/maps/search/?api=1&query=${mapSearch}&query_place_id=${appData.placeId}`
-        : `https://maps.google.com/?q=${mapSearch}`;
+      const exactPlaceUrl = appData.mapUrl || `https://maps.google.com/?q=${mapSearch}`;
 
       document.getElementById('profileLocationLink').href = exactPlaceUrl;
       document.getElementById('btnMapCard').href = exactPlaceUrl;
@@ -446,11 +425,10 @@
       document.getElementById('displayWhatsapp').innerText = formatDisplayPhone(waClean);
 
       toggleLinkButton('btnInstagram', appData.instagram, appData.instagram);
-      toggleLinkButton('btnGoogleReview', appData.googleReview, appData.googleReview);
+      toggleLinkButton('btnFacebook', appData.facebook, appData.facebook);
       toggleLinkButton('btnEmail', appData.email, `mailto:${appData.email}`, () => {
         document.getElementById('displayEmail').innerText = appData.email;
       });
-      toggleLinkButton('btnFacebook', appData.facebook, appData.facebook);
       toggleLinkButton('btnTiktok', appData.tiktok, appData.tiktok);
 
       const adminToolbar = document.getElementById('adminToolbar');
@@ -491,12 +469,12 @@
       document.getElementById('editTitle').value = appData.title || '';
       document.getElementById('editBio').value = appData.bio || '';
       document.getElementById('editLocation').value = appData.location || '';
+      document.getElementById('editMapUrl').value = appData.mapUrl || '';
       document.getElementById('editAvatar').value = appData.avatar || '';
       document.getElementById('editPhone').value = appData.phone || '';
       document.getElementById('editWhatsapp').value = appData.whatsapp || '';
       document.getElementById('editEmail').value = appData.email || '';
       document.getElementById('editInstagram').value = appData.instagram || '';
-      document.getElementById('editGoogleReview').value = appData.googleReview || '';
       document.getElementById('editFacebook').value = appData.facebook || '';
       document.getElementById('editTiktok').value = appData.tiktok || '';
       document.getElementById('editorModal').classList.remove('hidden');
@@ -512,12 +490,12 @@
         appData.location = newLoc;
         appData.mapQuery = newLoc;
       }
+      appData.mapUrl = document.getElementById('editMapUrl').value.trim() || appData.mapUrl;
       appData.avatar = document.getElementById('editAvatar').value.trim() || appData.avatar;
       appData.phone = document.getElementById('editPhone').value.trim() || appData.phone;
       appData.whatsapp = document.getElementById('editWhatsapp').value.trim() || appData.whatsapp;
       appData.email = document.getElementById('editEmail').value.trim();
       appData.instagram = document.getElementById('editInstagram').value.trim();
-      appData.googleReview = document.getElementById('editGoogleReview').value.trim();
       appData.facebook = document.getElementById('editFacebook').value.trim();
       appData.tiktok = document.getElementById('editTiktok').value.trim();
       saveData(); closeEditorModal(); showToast("Modifications enregistrées !");
